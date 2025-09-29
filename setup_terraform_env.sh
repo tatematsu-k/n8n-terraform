@@ -151,7 +151,8 @@ install_tflint() {
   else
     # official install script
     curl -s https://raw.githubusercontent.com/terraform-linters/tflint/master/install_linux.sh | bash
-    sudo mv ./tflint /usr/local/bin/tflint
+    sudo install -m 755 tflint /usr/local/bin/tflint
+    rm -f tflint
   fi
   log "TFLint installed: $(tflint --version | head -1)"
 }
@@ -320,4 +321,3 @@ install_terraform_docs
 write_repo_configs
 enable_pre_commit
 summary
-
